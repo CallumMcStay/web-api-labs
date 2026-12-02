@@ -1,7 +1,7 @@
 import Task from '../components/Task';
 import AddTaskForm from '../components/Form';
 import { useState, useEffect } from 'react';
-import { getTasks, addTask, deleteTask, updateTask } from "../../api/tasky-api";
+import { getTasks, addTask, deleteTask, updateTask } from "../api/tasky-api";
 import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
 
@@ -61,6 +61,8 @@ function TasksPage() {
     setFormState(form);
   }
 
+  console.log(formState);
+  
   const formSubmitHandler = async (event) => {
     event.preventDefault();
     const tasks = taskState.tasks ? [...taskState.tasks] : [];

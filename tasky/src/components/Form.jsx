@@ -34,6 +34,22 @@ const AddTaskForm = (props) => {
       </div>
 
       <div>
+        <datalist id="priority-options">
+          <option value="Low" />
+          <option value="Medium" />
+          <option value="High" />
+        </datalist>
+        <TextField
+          required
+          name="priority"
+          label="Priority"
+          slotProps={{ inputLabel: { shrink: true } }}
+          list="priority-options"
+          onChange={(event) => props.change(event)}
+        />
+      </div>
+
+      <div>
         <TextField
           name="description"
           id="outlined-multiline-static"
