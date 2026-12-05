@@ -1,12 +1,12 @@
 export const getTasks = async () => {
-    const  res = await fetch(
+    const response = await fetch(
         `http://localhost:8080/api/tasks`, {
             headers: {
                 'Authorization': window.localStorage.getItem('token')
             }
         }
     )
-        return res.json();
+    return response.json();
 };
 
 export const addTask = async(data) => {
@@ -44,6 +44,7 @@ export const updateTask = async (data) => {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',
+                'Authorization': window.localStorage.getItem('token')
             },
             body: JSON.stringify(data)
         }
